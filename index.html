@@ -1,0 +1,930 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Озвучка игр</title>
+<meta name="claude:search" content="Showcase of free fan-made Russian voice-overs for video games, shown as 3D discs in CD jewel cases on a dark background. Open a disc to hear a voice sample while it spins, download the mod or support the studio. Scroll or swipe through the collection in four layouts: skewed stack, spiral wave, shelf of spines and a sweeping arc. Click a disc to bring its case forward, open the lid and rotate it. Like a record shop shelf or a cover flow music library.">
+<meta name="theme-color" content="#020205">
+<meta name="description" content="Бесплатная фанатская русская озвучка игр. Откройте диск — послушайте отрывок, скачайте мод.">
+<!-- Превью для Telegram, VK и других соцсетей. На своём хостинге замените preview.jpg на полный адрес: https://ваш-домен/preview.jpg -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Русская озвучка игр">
+<meta property="og:description" content="Бесплатная фанатская русская озвучка игр. Откройте диск — послушайте отрывок, скачайте мод.">
+<meta property="og:image" content="preview.jpg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="420">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23e8e8f0'/%3E%3Cstop offset='.5' stop-color='%238a8fa8'/%3E%3Cstop offset='1' stop-color='%23d8dcf0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23020205'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23e8e8f0'/%3E%3C/svg%3E">
+<style>
+  :root { --bg:#020205; --glow:rgba(30,60,140,.32); --pill:rgba(28,28,32,.72); --pill-border:rgba(255,255,255,.1); --txt:rgba(255,255,255,.45); --txt-on:#fff; --on:rgba(255,255,255,.16); }
+  html,body { margin:0; height:100%; background:var(--bg); overflow:hidden; font-family: -apple-system, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
+  body { background: radial-gradient(ellipse 48% 38% at 50% 42%, var(--glow), transparent 70%), var(--bg); }
+  body > canvas { display:block; position:fixed; inset:0; touch-action:none; }
+  .bar { position:fixed; left:50%; bottom:28px; transform:translateX(-50%); display:flex; gap:2px; padding:3px; border-radius:999px; background:var(--pill); border:1px solid var(--pill-border); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: opacity .35s, transform .35s; z-index:2; }
+  .bar button { all:unset; cursor:pointer; padding:6px 14px; border-radius:999px; font-size:13px; font-weight:500; color:var(--txt); transition: background .25s, color .25s; }
+  .bar button:hover { color:rgba(255,255,255,.8); }
+  .bar button.on { background:var(--on); color:var(--txt-on); }
+  .bar.hide { opacity:0; pointer-events:none; transform:translateX(-50%) translateY(10px); }
+  .dock { position:fixed; left:50%; bottom:28px; transform:translateX(-50%) translateY(10px); opacity:0; pointer-events:none; display:flex; gap:8px; align-items:center; transition:opacity .35s, transform .35s; z-index:2; max-width:calc(100vw - 24px); }
+  .dock.show { opacity:1; pointer-events:auto; transform:translateX(-50%); }
+  .back { all:unset; flex:none; cursor:pointer; padding:7px 18px; border-radius:999px; background:var(--pill); border:1px solid var(--pill-border); color:#ddd; font-size:13px; font-weight:500; backdrop-filter: blur(12px); transition: opacity .35s, transform .35s, color .2s; z-index:2; }
+  .back:hover { color:#fff; }
+  .player { display:flex; align-items:center; gap:10px; padding:3px; border-radius:999px; background:var(--pill); border:1px solid var(--pill-border); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); min-width:0; }
+  .pb { all:unset; flex:none; cursor:pointer; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; color:#fff; background:var(--on); transition:background .2s, color .2s, opacity .2s; }
+  .pb:hover { background:rgba(255,255,255,.24); }
+  .pb[disabled] { opacity:.35; cursor:default; }
+  .pb.sm { width:24px; height:24px; background:transparent; color:var(--txt); }
+  .pb.sm.on { color:#fff; }
+  .pb:focus-visible, .back:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+  .prog { position:relative; width:clamp(70px, 22vw, 180px); height:16px; cursor:pointer; }
+  .prog::before { content:''; position:absolute; left:0; right:0; top:7px; height:2px; border-radius:2px; background:rgba(255,255,255,.15); }
+  .prog i { position:absolute; left:0; top:7px; height:2px; width:0; border-radius:2px; background:#fff; }
+  .vtime { color:var(--txt); font-size:12px; font-variant-numeric:tabular-nums; flex:none; }
+  .sep { width:1px; height:14px; background:var(--pill-border); flex:none; }
+  .vol { -webkit-appearance:none; appearance:none; width:64px; height:16px; background:transparent; cursor:pointer; flex:none; }
+  .vol::-webkit-slider-runnable-track { height:2px; background:rgba(255,255,255,.25); border-radius:2px; }
+  .vol::-moz-range-track { height:2px; background:rgba(255,255,255,.25); border-radius:2px; }
+  .vol::-webkit-slider-thumb { -webkit-appearance:none; width:10px; height:10px; margin-top:-4px; border-radius:50%; background:#fff; border:0; }
+  .vol::-moz-range-thumb { width:10px; height:10px; border-radius:50%; background:#fff; border:0; }
+  @media (max-width:520px){ .vol, .sep { display:none; } .prog { width:clamp(60px, 30vw, 140px); } }
+  .info { position:fixed; left:clamp(16px,4vw,48px); top:clamp(16px,6vh,64px); width:min(340px, calc(100vw - 32px)); padding:18px 20px; border-radius:16px; background:rgba(16,16,22,.72); border:1px solid rgba(255,255,255,.1); color:#e9e9ee; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); opacity:0; transform:translateY(-8px); pointer-events:none; transition:opacity .45s .3s, transform .45s .3s; z-index:2; }
+  .info.show { opacity:1; transform:none; }
+  .info h2 { margin:0 0 4px; font-size:20px; line-height:1.15; font-weight:700; }
+  .info .sub { color:rgba(255,255,255,.5); font-size:13px; margin-bottom:12px; }
+  .info dl { margin:0; display:grid; grid-template-columns:auto 1fr; gap:6px 14px; font-size:13px; }
+  .info dt { color:rgba(255,255,255,.45); }
+  .info dd { margin:0; }
+  .info .mc { display:inline-grid; place-items:center; min-width:30px; height:24px; padding:0 5px; border-radius:5px; color:#fff; font-weight:800; font-size:13px; vertical-align:middle; }
+  .info .mcbar { display:inline-block; width:70px; height:5px; margin:0 8px; border-radius:3px; background:rgba(255,255,255,.12); overflow:hidden; vertical-align:middle; }
+  .info .mcbar i { display:block; height:100%; }
+  .info .mcn { color:rgba(255,255,255,.5); font-size:12px; white-space:nowrap; }
+  .info .aw { margin:0; padding:0; list-style:none; display:grid; gap:5px; }
+  .info .aw li { position:relative; padding-left:16px; line-height:1.35; }
+  .info .aw li::before { content:''; position:absolute; left:0; top:.42em; width:8px; height:8px; border-radius:50%; background:#e0b23a; box-shadow:0 0 6px rgba(224,178,58,.6); }
+  .info { max-height:calc(100vh - 120px); overflow:auto; }
+  .info .foot { margin-top:12px; color:rgba(255,255,255,.35); font-size:11px; }
+  .info dd { align-self:center; }
+  .info .rate { display:inline-block; margin-left:6px; padding:1px 6px; border:1px solid rgba(255,255,255,.35); border-radius:4px; font-size:11px; font-weight:700; vertical-align:2px; }
+  @media (max-width:600px){ .info { left:16px; top:16px; padding:14px 16px; } .info h2 { font-size:17px; } }
+  .hint { position:fixed; top:auto; bottom:78px; left:50%; transform:translateX(-50%); color:rgba(255,255,255,.28); font-size:12px; letter-spacing:.02em; pointer-events:none; transition:opacity .4s; white-space:nowrap; }
+  .info { scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.25) transparent; }
+  @media (max-aspect-ratio: 13/10){
+    .info { left:50%; top:auto; bottom:80px; width:min(560px, calc(100vw - 32px)); max-height:42vh; padding:14px 18px; transform:translate(-50%, 8px); }
+    .info.show { transform:translate(-50%, 0); }
+    .info h2 { font-size:18px; } .info .sub { margin-bottom:8px; } .info dl { gap:4px 12px; }
+  }
+
+  .glow { position:fixed; inset:0; pointer-events:none; opacity:0; transition:opacity 1.2s, background .8s; z-index:0; }
+  .glow.on { opacity:1; }
+  .art { position:fixed; inset:-30px; background:center/cover no-repeat; filter:blur(6px) saturate(1.15) brightness(.42); transform:scale(1.06); opacity:0; transition:opacity 1.1s, transform 6s ease-out; pointer-events:none; z-index:0; }
+  .art.on { opacity:1; transform:scale(1); }
+  .art::after { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at center, transparent 35%, rgba(0,0,0,.75) 100%); }
+  body > canvas { z-index:1; }
+  .top { position:fixed; top:0; left:0; right:0; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px clamp(16px,3vw,32px); z-index:3; transition:opacity .4s, transform .4s; }
+  .top.hide { opacity:0; transform:translateY(-10px); pointer-events:none; }
+  .brand b { display:block; color:rgba(255,255,255,.92); font-size:15px; font-weight:600; }
+  .brand span { display:block; color:var(--txt); font-size:12px; margin-top:2px; }
+  .acts { display:flex; gap:8px; flex:none; }
+  .pill { all:unset; cursor:pointer; padding:7px 15px; border-radius:999px; font-size:13px; font-weight:500; color:rgba(255,255,255,.8); background:var(--pill); border:1px solid var(--pill-border); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); transition:background .2s, transform .2s; white-space:nowrap; }
+  .pill:hover { color:#fff; background:rgba(40,40,46,.8); }
+  .pill:focus-visible, .btn:focus-visible, .play:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+  .pill.gold { color:#fff; }
+  .pill.gold::before { content:''; }
+  .sheet { position:fixed; inset:0; display:none; place-items:center; background:rgba(0,0,0,.55); z-index:5; padding:16px; }
+  .sheet.open { display:grid; }
+  .sheet .box { width:min(560px,100%); max-height:80vh; overflow:auto; padding:20px; border-radius:16px; background:rgba(16,16,22,.9); backdrop-filter:blur(14px); border:1px solid rgba(255,255,255,.1); color:#eee; }
+  .sheet h3 { margin:0 0 14px; font-size:17px; font-weight:600; }
+  .rev { padding:12px 0; border-top:1px solid rgba(255,255,255,.08); }
+  .rev b { font-size:14px; } .rev small { color:rgba(255,255,255,.4); margin-left:6px; } .rev p { margin:6px 0 0; font-size:14px; line-height:1.5; color:rgba(255,255,255,.8); }
+  .empty { color:rgba(255,255,255,.5); font-size:14px; line-height:1.5; }
+  .x { float:right; }
+  .loader { position:fixed; inset:0; display:grid; place-items:center; background:var(--bg); z-index:10; transition:opacity .6s; }
+  .loader.done { opacity:0; pointer-events:none; }
+  .loader .in { display:flex; flex-direction:column; align-items:center; gap:14px; color:rgba(255,255,255,.55); font-size:13px; text-align:center; padding:24px; max-width:360px; line-height:1.5; }
+  .loader .disc { width:44px; height:44px; border-radius:50%; background:conic-gradient(from 0deg,#e8e8f0,#8a8fa8,#d8dcf0,#6c7090,#e8e8f0); -webkit-mask:radial-gradient(circle, transparent 7px, #000 8px); mask:radial-gradient(circle, transparent 7px, #000 8px); animation:spin 1.4s linear infinite; }
+  .loader.err .disc { animation:none; opacity:.3; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  @media (prefers-reduced-motion:reduce){ .loader .disc { animation-duration:6s; } }
+  .legal { position:fixed; left:0; right:0; bottom:6px; text-align:center; font-size:10.5px; color:rgba(255,255,255,.28); z-index:1; pointer-events:none; transition:opacity .35s; padding:0 12px; }
+  .legal.hide { opacity:0; }
+  .legal .s { display:none; }
+  @media (max-width:700px){ .legal .l { display:none; } .legal .s { display:inline; } }
+  .sheet .legal-full { margin:18px 0 0; padding-top:12px; border-top:1px solid rgba(255,255,255,.08); font-size:12px; line-height:1.5; color:rgba(255,255,255,.4); }
+  .fb { position:fixed; inset:0; overflow:auto; z-index:12; background:var(--bg); color:#e9e9ee; padding:24px clamp(16px,4vw,48px) 40px; }
+  .fb-head h1 { margin:0; font-size:22px; } .fb-head p { margin:4px 0 0; color:rgba(255,255,255,.5); font-size:14px; }
+  .fb-note { margin:16px 0 20px; padding:10px 14px; border-radius:12px; background:rgba(255,255,255,.05); color:rgba(255,255,255,.6); font-size:13px; }
+  .fb-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px; }
+  .fb-card { display:flex; gap:12px; padding:12px; border-radius:14px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); }
+  .fb-cov { flex:none; width:84px; height:112px; border-radius:8px; overflow:hidden; display:grid; place-items:center; }
+  .fb-cov img { width:100%; height:100%; object-fit:cover; } .fb-cov img.logo { object-fit:contain; padding:6px; box-sizing:border-box; }
+  .fb-body { min-width:0; display:flex; flex-direction:column; gap:4px; }
+  .fb-body h2 { margin:0; font-size:15px; } .fb-meta { margin:0; font-size:12px; color:rgba(255,255,255,.5); }
+  .fb-body audio { width:100%; height:32px; margin-top:4px; }
+  .fb-btns { display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:6px; }
+  .fb-btn { padding:6px 12px; border-radius:999px; background:var(--pill); border:1px solid var(--pill-border); color:#eee; font-size:12.5px; text-decoration:none; }
+  .fb-btn.main { background:rgba(255,255,255,.9); color:#111; } .fb-btn.off { color:rgba(255,255,255,.35); }
+  .fb-sup { margin-top:28px; max-width:640px; } .fb-sup h2 { font-size:18px; margin:0 0 8px; } .fb-sup h3 { font-size:14px; margin:16px 0 6px; color:rgba(255,255,255,.6); } .fb-sup p { font-size:14px; line-height:1.55; color:rgba(255,255,255,.75); }
+  .fb-legal { margin-top:28px; font-size:12px; color:rgba(255,255,255,.35); }
+  @media (prefers-reduced-motion:reduce){ *, *::before, *::after { transition-duration:.01s !important; transition-delay:0s !important; animation-iteration-count:1 !important; } .art, .art.on { transform:none; } }
+  :focus-visible { outline:2px solid rgba(255,255,255,.7); outline-offset:2px; }
+  .about { margin:0 0 16px; font-size:14px; line-height:1.55; color:rgba(255,255,255,.78); white-space:pre-line; }
+  .plats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; margin-bottom:20px; }
+  .plat { display:flex; align-items:center; gap:10px; padding:11px 14px; border-radius:12px; background:var(--pill); border:1px solid var(--pill-border); color:#eee; text-decoration:none; font-size:14px; font-weight:500; transition:background .2s, border-color .2s; }
+  a.plat:hover { background:var(--on); border-color:rgba(255,255,255,.25); }
+  .plat svg { width:20px; height:20px; flex:none; fill:currentColor; }
+  .plat small { margin-left:auto; color:rgba(255,255,255,.4); font-size:12px; font-weight:400; }
+  .plat.soon { color:rgba(255,255,255,.4); cursor:default; }
+  .sheet h4 { margin:0 0 8px; font-size:13px; font-weight:600; color:rgba(255,255,255,.55); text-transform:uppercase; letter-spacing:.06em; }
+  .backers { display:flex; flex-wrap:wrap; gap:6px; }
+  .backer { padding:6px 12px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); font-size:13px; color:rgba(255,255,255,.85); }
+  .backer small { margin-left:6px; color:rgba(255,255,255,.4); font-size:12px; }
+  .voice { margin:0 0 12px; padding:0; }
+  .vstat { margin-top:0 !important; }
+  .vhead { display:flex; align-items:center; gap:10px; }
+  .play { all:unset; cursor:pointer; flex:none; width:36px; height:36px; border-radius:50%; display:grid; place-items:center; background:var(--on); border:1px solid var(--pill-border); color:#fff; font-size:12px; transition:background .2s; }
+  .play:hover { background:rgba(255,255,255,.24); }
+  .play[disabled] { opacity:.35; cursor:default; }
+  .meter { flex:1 1 auto; width:100%; height:30px; min-width:0; display:block; }
+  .vtime { color:rgba(255,255,255,.5); font-size:12px; font-variant-numeric:tabular-nums; flex:none; }
+  .vrow { display:flex; align-items:center; gap:10px; margin-top:10px; font-size:12px; color:rgba(255,255,255,.45); }
+  .vrow input[type=checkbox] { accent-color:#c8c8cc; }
+  .vrow input[type=range] { flex:1; accent-color:#c8c8cc; height:4px; }
+  .vrow label { display:flex; align-items:center; gap:6px; cursor:pointer; white-space:nowrap; }
+  .vstat { margin-top:10px; font-size:13px; color:rgba(255,255,255,.55); }
+  .vstat b { color:#fff; font-weight:600; }
+  .vnote { color:rgba(255,255,255,.45); font-size:12px; margin-top:6px; }
+  .btns { display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
+  .btn { all:unset; box-sizing:border-box; cursor:pointer; flex:1; min-width:120px; text-align:center; padding:8px 14px; border-radius:999px; font-size:13px; font-weight:500; border:1px solid var(--pill-border); transition:background .2s, color .2s; }
+  .btn.dl { background:rgba(255,255,255,.9); color:#111; border-color:transparent; }
+  .btn.dl:hover { background:#fff; }
+  .btn.sup { background:var(--on); color:#fff; }
+  .btn.sup:hover { background:rgba(255,255,255,.24); }
+  .btn.off { background:transparent; color:rgba(255,255,255,.35); cursor:default; }
+  .info details summary { cursor:pointer; color:rgba(255,255,255,.6); font-size:13px; margin:4px 0 10px; }
+  .info { pointer-events:none; } .info.show { pointer-events:auto; }
+  @media (max-width:600px){ .brand span { display:none; } .acts .pill { padding:8px 11px; } }
+</style>
+</head>
+<body>
+<div class="loader" id="loader"><div class="in"><div class="disc"></div><div id="loadTxt">Загрузка…</div></div></div>
+<div class="legal" id="legal"><span class="l">Фанатский проект. Не связан с разработчиками и издателями игр. Названия, логотипы и обложки принадлежат их правообладателям.</span><span class="s">Фанатский проект · не связан с издателями игр</span></div>
+<div class="art" id="art"></div>
+<div class="glow" id="glow"></div>
+<header class="top" id="top">
+  <div class="brand"><b id="bName"></b><span id="bTag"></span></div>
+  <div class="acts"><button class="pill" id="revBtn">Отзывы</button><button class="pill gold" id="supBtn">Поддержать</button></div>
+</header>
+<div class="sheet" id="supSheet"><div class="box"><button class="pill x" id="supClose">Закрыть</button><h3>Поддержать студию</h3><p class="about" id="supAbout"></p><div class="plats" id="supPlats"></div><h4>Спасибо, что поддержали</h4><div id="supBackers"></div><p class="legal-full">Фанатский некоммерческий проект. Мы не связаны с разработчиками и издателями игр. Названия, логотипы и обложки принадлежат их правообладателям. Поддержка — добровольная благодарность за труд озвучки; моды всегда бесплатны.</p></div></div>
+<div class="sheet" id="revSheet"><div class="box"><button class="pill x" id="revClose">Закрыть</button><h3>Отзывы слушателей</h3><div id="revList"></div></div></div>
+<div class="hint" id="hint">Колёсико / свайп — листать · клик — открыть диск</div>
+<div class="bar" id="bar">
+  <button data-l="skewed" class="on">Skewed</button>
+  <button data-l="wave">Wave</button>
+  <button data-l="shelf">Shelf</button>
+  <button data-l="arc">Arc</button>
+</div>
+<div class="info" id="info"><h2 id="iTitle"></h2><div class="sub" id="iSub"></div>
+  <div class="voice">
+    <div class="vstat" id="vStat"></div><div class="vnote" id="vNote"></div>
+    <div class="btns"><a class="btn dl" id="vDl" target="_blank" rel="noopener">Скачать озвучку</a><button class="btn sup" id="vSup">Поддержать</button></div>
+  </div>
+  <details id="facts"><summary>Об игре: разработчик, продажи, награды</summary><dl id="iList"></dl><div class="foot">Продажи, оценки и награды — приблизительно, по открытым данным на 2025 г.</div></details>
+</div>
+<div class="dock" id="dock">
+  <button class="back" id="back">←&nbsp;&nbsp;Назад</button>
+  <div class="player">
+    <button class="pb" id="vPlay" aria-label="Слушать отрывок"><svg viewBox="0 0 16 16" width="12" height="12"><path id="vIcon" d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button>
+  </div>
+</div>
+
+<script>
+// ---------- Данные сайта (работают и без 3D)
+function hexHSL(h){ const n=parseInt(h.slice(1),16), r=(n>>16&255)/255, g=(n>>8&255)/255, b=(n&255)/255, mx=Math.max(r,g,b), mn=Math.min(r,g,b), l=(mx+mn)/2, d=mx-mn; return { h:0, l, s: d===0 ? 0 : d/(1-Math.abs(2*l-1)) }; }
+// ======================= НАСТРОЙКИ САЙТА — заполни своё =======================
+const STUDIO = {
+  name: 'Название студии',                       // ← твоё имя или название студии
+  tagline: 'Фанатская русская озвучка игр · бесплатно',
+  support: [                                     // ссылки «Поддержать»; пустая ссылка = «скоро»
+    { label:'Boosty',         url:'' },
+    { label:'Patreon',        url:'' },
+    { label:'DonationAlerts', url:'' },
+  ],
+  // текст блока «О поддержке» (новая строка — \n)
+  about: 'Вся озвучка бесплатная и останется бесплатной. Если вам нравится — поддержите: деньги идут на микрофон, программы и новые проекты.',
+  contact: '',                                   // например 'https://t.me/твой_ник' — для отзывов
+};
+// Официальные обложки из папки covers. На сайте с донатами лучше false (права на обложки у издателей).
+const USE_OFFICIAL_COVERS = true;
+// Озвучка по играм: sample — отрывок (mp3 в папке voice), download — ссылка на мод,
+// chars / lines — сколько персонажей и реплик озвучено (null = не показывать цифры)
+const VOICE = {
+  'minecraft':     { sample:'voice/minecraft.mp3',     download:'', chars:null, lines:null },
+  'gta5':          { sample:'voice/gta5.mp3',          download:'', chars:null, lines:null },
+  'witcher3':      { sample:'voice/witcher3.mp3',      download:'', chars:null, lines:null },
+  'rdr2':          { sample:'voice/rdr2.mp3',          download:'', chars:null, lines:null },
+  'zelda-botw':    { sample:'voice/zelda-botw.mp3',    download:'', chars:null, lines:null },
+  'elden-ring':    { sample:'voice/elden-ring.mp3',    download:'', chars:null, lines:null },
+  'half-life2':    { sample:'voice/half-life2.mp3',    download:'', chars:null, lines:null },
+  'last-of-us':    { sample:'voice/last-of-us.mp3',    download:'', chars:null, lines:null },
+  'skyrim':        { sample:'voice/skyrim.mp3',        download:'', chars:null, lines:null },
+  'dark-souls':    { sample:'voice/dark-souls.mp3',    download:'', chars:null, lines:null },
+  'mario-odyssey': { sample:'voice/mario-odyssey.mp3', download:'', chars:null, lines:null },
+  'god-of-war':    { sample:'voice/god-of-war.mp3',    download:'', chars:null, lines:null },
+  'portal2':       { sample:'voice/portal2.mp3',       download:'', chars:null, lines:null },
+  'cyberpunk2077': { sample:'voice/cyberpunk2077.mp3', download:'', chars:null, lines:null },
+};
+// Список поддержавших (только с их согласия). note — необязательно: сумма, площадка, «с первого дня»…
+const SUPPORTERS = [
+  // { name:'Ник', note:'Boosty' },
+];
+// Отзывы — только настоящие, от ваших слушателей:
+const REVIEWS = [
+  // { name:'Ник слушателя', game:'Skyrim', text:'Текст отзыва' },
+];
+// Счётчик посещений (необязательно). Пусто = ничего не подключается.
+// yandexMetrika — номер счётчика Яндекс Метрики, например 12345678
+// goatcounter — адрес вида 'https://ваш-ник.goatcounter.com/count'
+const ANALYTICS = { yandexMetrika:'', goatcounter:'' };
+// ================================================================================
+
+// ---------- Топ-14 игр. Оформление дисков нарисовано кодом (не официальные обложки).
+// Чтобы поставить свою картинку диска — добавь img: 'путь/к/картинке.jpg'
+const ALBUMS = [
+  { title:'Minecraft', badge:['GDC', '2011'], awards:['GDC Awards 2011 — лучший дебют, лучшая скачиваемая игра и премия за инновации', 'IGF 2010 — приз зрительских симпатий'], sales:'300+ млн', mc:93, mcp:'PC', dev:'Mojang Studios', pub:'Mojang / Microsoft', date:'18 ноября 2011', genre:'Песочница, выживание', who:'Маркус Перссон', plat:'PC · консоли · мобильные', img:'covers/minecraft.webp',                 artist:'Mojang Studios',       style:'game', motif:'blocks',    rate:'7+',  c:['#6fbf4a','#8b5a2b','#5a3a1a','#ffffff','#2f6b22'] },
+  { title:'Grand Theft Auto V', badge:['GOTY', '2013'], awards:['VGX 2013 — Игра года', 'Golden Joystick 2013 — Игра года', '7 рекордов Гиннесса (в т.ч. самый быстрый выход к $1 млрд)'], sales:'210+ млн', mc:97, mcp:'PS3', dev:'Rockstar North', pub:'Rockstar Games', date:'17 сентября 2013', genre:'Action-adventure, открытый мир', who:'Лесли Бензис (продюсер)', plat:'PS3 · Xbox 360 · PS4 · Xbox One · PC', img:'covers/gta5.webp',        artist:'Rockstar Games',       style:'game', motif:'skyline',   rate:'18+', c:['#ff7e47','#7a2e8c','#ffd166','#ffffff','#1a0f2e'] },
+  { title:'The Witcher 3: Wild Hunt', badge:['GOTY', '2015'], awards:['The Game Awards 2015 — Игра года и лучшая RPG', 'Golden Joystick 2015 — Игра года', '250+ наград «Игра года» от разных изданий'], sales:'60+ млн', mc:93, mcp:'PC', dev:'CD Projekt Red', pub:'CD Projekt', date:'19 мая 2015', genre:'Action/RPG, открытый мир', who:'Конрад Томашкевич', plat:'PC · PS4 · Xbox One · Switch', img:'covers/witcher3.webp',  artist:'CD Projekt Red',       style:'game', motif:'mountains', rate:'18+', c:['#3b3f46','#8b1e1e','#c9c3b8','#f2efe9','#14161a'] },
+  { title:'Red Dead Redemption 2', badge:['TGA', '×4'], awards:['The Game Awards 2018 — лучший сюжет, музыка, звук и актёрская игра (Роджер Кларк)'], sales:'77+ млн', mc:97, mcp:'PS4', dev:'Rockstar Studios', pub:'Rockstar Games', date:'26 октября 2018', genre:'Action-adventure, вестерн', who:'Rockstar Games', plat:'PS4 · Xbox One · PC', img:'covers/rdr2.webp',     artist:'Rockstar Games',       style:'game', motif:'desert',    rate:'18+', c:['#b3261e','#e3a857','#2a120c','#fff4e0','#5c1a10'] },
+  { title:'Zelda: Breath of the Wild', badge:['GOTY', '2017'], awards:['The Game Awards 2017 — Игра года, лучшая режиссура, лучшая action-adventure', 'GDC Awards 2018 — Игра года'], sales:'33+ млн', mc:97, mcp:'Switch', dev:'Nintendo EPD', pub:'Nintendo', date:'3 марта 2017', genre:'Action-adventure, открытый мир', who:'Хидемаро Фудзибаяси', plat:'Nintendo Switch · Wii U', img:'covers/zelda-botw.webp', artist:'Nintendo',             style:'game', motif:'hills',     rate:'12+', c:['#8fd3f4','#5aa36b','#f4e9c1','#ffffff','#2d5d3a'] },
+  { title:'Elden Ring', badge:['GOTY', '2022'], awards:['The Game Awards 2022 — Игра года, лучшая режиссура, арт-дирекшн и RPG', 'Golden Joystick 2022 — Игра года'], sales:'30+ млн', mc:96, mcp:'PS5', dev:'FromSoftware', pub:'Bandai Namco', date:'25 февраля 2022', genre:'Action/RPG, soulslike', who:'Хидэтака Миядзаки', plat:'PC · PS4 · PS5 · Xbox', img:'covers/elden-ring.webp',                artist:'FromSoftware',         style:'game', motif:'ring',      rate:'16+', c:['#1a1712','#d9b45a','#6b5a3a','#f6e7c1','#0b0a08'] },
+  { title:'Half-Life 2', badge:['GOTY', '2004'], awards:['BAFTA 2005 — лучшая игра', 'GDC Awards 2005 — Игра года'], sales:'12+ млн', mc:96, mcp:'PC', dev:'Valve', pub:'Valve', date:'16 ноября 2004', genre:'Шутер от первого лица', who:'Valve', plat:'PC · Xbox · PS3 · Xbox 360', img:'covers/half-life2.webp',               artist:'Valve',                style:'game', motif:'skyline',   rate:'16+', c:['#8a8f94','#3d4a55','#ff8c1a','#ffffff','#1d242b'] },
+  { title:'The Last of Us', badge:['GOTY', '2013'], awards:['BAFTA 2014 — лучшая игра', 'D.I.C.E. 2014 — Игра года', 'GDC Awards 2014 — Игра года'], sales:'17+ млн', mc:95, mcp:'PS3', dev:'Naughty Dog', pub:'Sony Computer Entertainment', date:'14 июня 2013', genre:'Action-adventure, выживание', who:'Нил Дракманн и Брюс Стрейли', plat:'PS3 · PS4', img:'covers/last-of-us.webp',            artist:'Naughty Dog',          style:'game', motif:'forest',    rate:'18+', c:['#9fb8a0','#3f5e45','#d9d2b8','#ffffff','#1e2b22'] },
+  { title:'Skyrim', badge:['GOTY', '2011'], awards:['Spike VGA 2011 — Игра года', 'D.I.C.E. 2012 — Игра года', 'GDC Awards 2012 — Игра года'], sales:'60+ млн', mc:96, mcp:'Xbox 360', dev:'Bethesda Game Studios', pub:'Bethesda Softworks', date:'11 ноября 2011', genre:'Action/RPG, открытый мир', who:'Тодд Говард', plat:'PC · PS3 · Xbox 360 и др.', img:'covers/skyrim.webp',                    artist:'Bethesda',             style:'game', motif:'mountains', rate:'18+', c:['#c7d3dd','#5d6b78','#e8eef2','#ffffff','#222b33'] },
+  { title:'Dark Souls', badge:['GOAT', '2021'], awards:['Golden Joystick 2021 — лучшая игра всех времён (Ultimate Game of All Time)'], sales:'27+ млн (вся серия)', mc:89, mcp:'PS3', dev:'FromSoftware', pub:'Namco Bandai Games', date:'22 сентября 2011', genre:'Action/RPG', who:'Хидэтака Миядзаки', plat:'PS3 · Xbox 360 · PC', img:'covers/dark-souls.webp',                artist:'FromSoftware',         style:'game', motif:'embers',    rate:'16+', c:['#0b0908','#ff7a1a','#5a1d08','#f2e6d0','#000000'] },
+  { title:'Super Mario Odyssey', badge:['TGA', '2017'], awards:['The Game Awards 2017 — лучшая семейная игра'], sales:'29+ млн', mc:97, mcp:'Switch', dev:'Nintendo EPD', pub:'Nintendo', date:'27 октября 2017', genre:'3D-платформер', who:'Кэнта Мотокура', plat:'Nintendo Switch', img:'covers/mario-odyssey.webp',       artist:'Nintendo',             style:'game', motif:'stars',     rate:'7+',  c:['#2a6fdb','#e53935','#ffd54f','#ffffff','#123a8a'] },
+  { title:'God of War', badge:['GOTY', '2018'], awards:['The Game Awards 2018 — Игра года и лучшая режиссура', 'BAFTA 2019 — лучшая игра', 'D.I.C.E. 2019 — Игра года'], sales:'23+ млн', mc:94, mcp:'PS4', dev:'Santa Monica Studio', pub:'Sony Interactive Entertainment', date:'20 апреля 2018', genre:'Action-adventure', who:'Кори Барлог', plat:'PS4 · PC', img:'covers/god-of-war.webp',                artist:'Santa Monica Studio',  style:'game', motif:'mountains', rate:'18+', c:['#dfe6ea','#7b8a94','#b71c1c','#ffffff','#2b3238'] },
+  { title:'Portal 2', badge:['BAFTA', '2012'], awards:['BAFTA 2012 — лучшая игра', 'Spike VGA 2011 — лучшая игра для PC'], sales:'4+ млн (на 2011)', mc:95, mcp:'PC', dev:'Valve', pub:'Valve / Electronic Arts', date:'19 апреля 2011', genre:'Головоломка от первого лица', who:'Джошуа Вайер', plat:'PC · PS3 · Xbox 360', img:'covers/portal2.webp',                  artist:'Valve',                style:'game', motif:'portals',   rate:'12+', c:['#eef1f3','#2f8fff','#ff8a1f','#1a1d20','#c5ccd2'] },
+  { title:'Cyberpunk 2077', badge:['Steam', '2023'], awards:['Steam Awards 2023 — «Труд любви» (за поддержку после выхода)'], sales:'30+ млн', mc:86, mcp:'PC', dev:'CD Projekt Red', pub:'CD Projekt', date:'10 декабря 2020', genre:'Action/RPG, киберпанк', who:'Адам Бадовский', plat:'PC · PS4 · PS5 · Xbox', img:'covers/cyberpunk2077.webp',            artist:'CD Projekt Red',       style:'game', motif:'neon',      rate:'18+', c:['#fcee0a','#00f0ff','#ff2a6d','#0b0b12','#1a0b2e'] },
+];
+const N = ALBUMS.length;
+const plural = (n, one, few, many)=>{ const a=Math.abs(n)%100, b=a%10; return a>10&&a<20 ? many : b>1&&b<5 ? few : b===1 ? one : many; };
+ALBUMS.forEach(a=>{
+  a.id = a.img.split('/').pop().split('.')[0];
+  a.voice = VOICE[a.id] || {};
+  if (!USE_OFFICIAL_COVERS) delete a.img;
+  // самый яркий цвет игры — для свечения
+  let best=-1; for (const h of a.c){ const hsl=hexHSL(h); const sc = hsl.s * (hsl.l>0.18 && hsl.l<0.85 ? 1 : 0.2) + hsl.l*0.15; if (sc>best){ best=sc; a.glow=h; } }
+});
+
+// ---------- Режим без анимации (настройка системы «уменьшить движение»)
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- Счётчик посещений и события
+function track(name, params){
+  try {
+    if (ANALYTICS.yandexMetrika && window.ym) ym(ANALYTICS.yandexMetrika, 'reachGoal', name, params||{});
+    if (ANALYTICS.goatcounter && window.goatcounter && goatcounter.count) goatcounter.count({ path: name + (params && params.game ? '-' + params.game : ''), title: name, event: true });
+  } catch(e){}
+}
+(function(){
+  if (ANALYTICS.yandexMetrika){
+    window.ym = window.ym || function(){ (ym.a = ym.a || []).push(arguments); }; ym.l = +new Date();
+    const sc = document.createElement('script'); sc.async = true; sc.src = 'https://mc.yandex.ru/metrika/tag.js'; document.head.append(sc);
+    ym(ANALYTICS.yandexMetrika, 'init', { clickmap:true, trackLinks:true, accurateTrackBounce:true });
+  }
+  if (ANALYTICS.goatcounter){
+    const sc = document.createElement('script'); sc.async = true; sc.src = 'https://gc.zgo.at/count.js'; sc.dataset.goatcounter = ANALYTICS.goatcounter; document.head.append(sc);
+  }
+})();
+
+// ---------- Запасной вариант без 3D: обычный список игр
+function showFallback(msg){
+  if (document.getElementById('fb')) return;
+  document.getElementById('loader').classList.add('done');
+  const el = (tag, cls, txt)=>{ const e=document.createElement(tag); if (cls) e.className=cls; if (txt!=null) e.textContent=txt; return e; };
+  const fb = el('div','fb'); fb.id='fb';
+  document.title = STUDIO.name + ' — русская озвучка игр';
+  const head = el('header','fb-head'); head.append(el('h1',null,STUDIO.name), el('p',null,STUDIO.tagline));
+  const note = el('p','fb-note', msg + ' Ниже — та же озвучка простым списком.');
+  const grid = el('div','fb-grid');
+  const firstSup = STUDIO.support.find(x=>x.url);
+  for (const a of ALBUMS){
+    const card = el('article','fb-card'); card.id = a.id;
+    const cov = el('div','fb-cov'); cov.style.background = `linear-gradient(135deg, ${a.c[0]}, ${a.c[1]})`;
+    if (a.img){ const im = el('img'); im.src = a.img; im.alt = 'Обложка ' + a.title; im.loading = 'lazy'; if (/minecraft/.test(a.img)) im.className='logo'; cov.append(im); }
+    const body = el('div','fb-body');
+    body.append(el('h2',null,a.title), el('p','fb-meta',[a.dev, a.date].filter(Boolean).join(' · ')));
+    const v = a.voice || {};
+    if (v.chars || v.lines) body.append(el('p','fb-meta','Озвучено: ' + [v.chars ? v.chars+' перс.' : '', v.lines ? v.lines+' реплик' : ''].filter(Boolean).join(', ')));
+    if (v.sample){ const au = el('audio'); au.controls = true; au.preload = 'none'; au.src = v.sample; au.onerror = ()=>au.remove(); au.onplay = ()=>track('play',{game:a.id}); au.hidden = true; body.append(au); fetch(v.sample,{method:'HEAD'}).then(r=>{ if (r.ok) au.hidden=false; else au.remove(); }).catch(()=>{ au.hidden=false; }); }
+    const btns = el('div','fb-btns');
+    if (v.download){ const d = el('a','fb-btn main','Скачать озвучку'); d.href = v.download; d.target='_blank'; d.rel='noopener'; d.onclick = ()=>track('download',{game:a.id}); btns.append(d); }
+    else btns.append(el('span','fb-btn off','Скачать — скоро'));
+    const s2 = el('a','fb-btn','Поддержать'); s2.href = '#fb-support'; btns.append(s2);
+    body.append(btns); card.append(cov, body); grid.append(card);
+  }
+  const sup = el('section','fb-sup'); sup.id = 'fb-support';
+  sup.append(el('h2',null,'Поддержать студию'), el('p',null,STUDIO.about||''));
+  const pl = el('div','fb-btns');
+  for (const sp of STUDIO.support){ if (sp.url){ const x = el('a','fb-btn',sp.label+' ↗'); x.href = sp.url; x.target='_blank'; x.rel='noopener'; x.onclick=()=>track('support',{platform:sp.label}); pl.append(x); } else pl.append(el('span','fb-btn off',sp.label+' — скоро')); }
+  sup.append(pl);
+  if (SUPPORTERS.length){ sup.append(el('h3',null,'Спасибо, что поддержали')); sup.append(el('p',null,SUPPORTERS.map(b=>b.name).join(' · '))); }
+  const legal = el('p','fb-legal','Фанатский некоммерческий проект. Мы не связаны с разработчиками и издателями игр. Названия, логотипы и обложки принадлежат их правообладателям.');
+  fb.append(head, note, grid, sup, legal);
+  document.body.append(fb);
+  if (location.hash){ const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }
+}
+</script>
+<script>
+// Загрузчик: свои копии Three.js из папки vendor, а если их нет — CDN jsdelivr.
+(function(){
+  const fail = (msg)=>{ if (window.__appStarted && document.querySelector('canvas')) return; showFallback(msg); };
+  window.__appFail = fail;
+  const c = document.createElement('canvas');
+  if (!(c.getContext('webgl2') || c.getContext('webgl')) || /[?&]nogl\b/.test(location.search)){ fail('Ваш браузер или устройство не поддерживает 3D.'); return; }
+  const LOCAL = ['vendor/three.module.js', 'vendor/addons/'];
+  const CDN = ['https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js', 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/'];
+  (async ()=>{
+    let pick = CDN;
+    try { const r = await fetch(LOCAL[0], { method:'HEAD' }); if (r.ok && /javascript/.test(r.headers.get('content-type')||'')) pick = LOCAL; } catch(e){}
+    const map = document.createElement('script'); map.type = 'importmap';
+    map.textContent = JSON.stringify({ imports: { 'three': new URL(pick[0], location.href).href, 'three/addons/': new URL(pick[1], location.href).href } });
+    document.head.append(map);
+    const app = document.createElement('script'); app.type = 'module'; app.textContent = document.getElementById('app').textContent;
+    app.onerror = ()=> fail('Не удалось загрузить 3D-часть сайта.');
+    document.body.append(app);
+    setTimeout(()=>{ if (!window.__appStarted) fail('3D-часть сайта не загрузилась.'); }, 20000);
+  })();
+})();
+</script>
+<script type="text/plain" id="app">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+window.__appStarted = true;
+const LOAD = { n:0, d:0, ready:false };
+function loadStep(){ LOAD.d++; const t=document.getElementById('loadTxt'); if (t && LOAD.n) t.textContent = `Загрузка обложек… ${Math.min(LOAD.d,LOAD.n)} / ${LOAD.n}`; if (LOAD.ready && LOAD.d>=LOAD.n) hideLoader(); }
+function hideLoader(){ document.getElementById('loader').classList.add('done'); }
+
+
+// ---------- Процедурные обложки дисков
+const WORDS = ['FAST','LOW','STATIC','RADIO','NIGHT','GLOW','SIGNAL','DRIFT','ECHO','SALT','WIRE','PULSE','HOME','NORTH','BLOOM','TIDE','EXIT','SLOW','FIELD','GOLD','LOOP','MAP','DUST','RAIN','OPEN','FAR'];
+function rnd(seed){ let s = seed*9301+49297; return ()=> (s = (s*9301+49297)%233280)/233280; }
+
+function drawArt(ctx, S, a, seed){
+  const r = rnd(seed+1), c = a.c;
+  ctx.fillStyle = c[0]; ctx.fillRect(0,0,S,S);
+  if (a.style==='tiles'){
+    ctx.fillStyle = c[4]; ctx.fillRect(0,0,S,S);
+    let y=0; while(y<S){ const h = S*(0.05+r()*0.06); let x=0;
+      while(x<S){ const w = S*(0.08+r()*0.18); const col = c[(r()*4)|0];
+        ctx.fillStyle = col; ctx.fillRect(x+2,y+2,w-4,h-4);
+        ctx.fillStyle = (col===c[4]||col===c[1])?'#222':'#fff'; ctx.font = `bold ${h*0.62}px Arial Narrow, Arial, sans-serif`; ctx.textBaseline='middle';
+        ctx.save(); ctx.beginPath(); ctx.rect(x+2,y+2,w-4,h-4); ctx.clip(); ctx.fillText(WORDS[(r()*WORDS.length)|0], x+6, y+h/2+1); ctx.restore();
+        x+=w; } y+=h; }
+  } else if (a.style==='rings'){
+    for(let i=14;i>0;i--){ ctx.beginPath(); ctx.arc(S*0.5,S*0.5,S*0.036*i,0,7); ctx.fillStyle=c[i%5]; ctx.fill(); }
+  } else if (a.style==='sun'){
+    const g = ctx.createLinearGradient(0,0,0,S); g.addColorStop(0,c[4]); g.addColorStop(.55,c[2]); g.addColorStop(.75,c[1]); g.addColorStop(1,c[0]);
+    ctx.fillStyle=g; ctx.fillRect(0,0,S,S);
+    const sg = ctx.createLinearGradient(0,S*0.2,0,S*0.7); sg.addColorStop(0,c[3]); sg.addColorStop(1,c[1]);
+    ctx.beginPath(); ctx.arc(S*0.5,S*0.62,S*0.28,Math.PI,0); ctx.fillStyle=sg; ctx.fill();
+    ctx.fillStyle=c[4]; for(let i=0;i<9;i++){ const yy=S*0.5+i*i*S*0.004+i*S*0.012; ctx.fillRect(0,yy,S,2+i*0.9); }
+  } else if (a.style==='blob'){
+    for(let i=0;i<9;i++){ const x=r()*S,y=r()*S,rad=S*(0.15+r()*0.35); const g=ctx.createRadialGradient(x,y,0,x,y,rad); g.addColorStop(0,c[1+(i%4)]); g.addColorStop(1,'rgba(255,255,255,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,S,S); }
+    ctx.strokeStyle='rgba(60,80,120,.35)'; ctx.lineWidth=1.2; for(let i=0;i<40;i++){ ctx.beginPath(); const x=r()*S,y=r()*S; ctx.moveTo(x,y); ctx.bezierCurveTo(x+r()*80-40,y+r()*80-40,x+r()*80-40,y+r()*80-40,x+r()*120-60,y+r()*120-60); ctx.stroke(); }
+  } else if (a.style==='noise'){
+    const id = ctx.getImageData(0,0,S,S); for(let i=0;i<id.data.length;i+=4){ const v = r()*255; id.data[i]=id.data[i+1]=id.data[i+2]=v>140?235:30; id.data[i+3]=255; } ctx.putImageData(id,0,0);
+    ctx.fillStyle=c[2]; ctx.fillRect(S*0.08,S*0.38,S*0.84,S*0.2);
+    ctx.fillStyle='#fff'; ctx.font=`900 ${S*0.13}px Arial Black, Arial, sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('SIGNAL', S/2, S*0.485);
+  } else if (a.style==='stripes'){
+    ctx.save(); ctx.translate(S/2,S/2); ctx.rotate(-0.6); for(let i=-12;i<12;i++){ ctx.fillStyle=c[(i+20)%5]; ctx.fillRect(i*S*0.07,-S,S*0.07,S*2);} ctx.restore();
+  } else if (a.style==='grid'){
+    ctx.fillStyle=c[0]; ctx.fillRect(0,0,S,S); const n=16, st=S/n;
+    for(let i=0;i<n;i++) for(let j=0;j<n;j++){ const q=r(); ctx.fillStyle = q>.92?c[2]:q>.86?c[3]:q>.8?c[4]:c[1]; ctx.beginPath(); ctx.arc(i*st+st/2,j*st+st/2,st*(0.18+r()*0.2),0,7); ctx.fill(); }
+  } else if (a.style==='wave'){
+    ctx.fillStyle=c[0]; ctx.fillRect(0,0,S,S);
+    for(let k=0;k<26;k++){ ctx.beginPath(); ctx.strokeStyle=c[1+(k%4)]; ctx.lineWidth=S*0.014; const yb=S*(k/26)+S*0.02; for(let x=0;x<=S;x+=6){ const y=yb+Math.sin(x*0.018+k*0.5)*S*0.035; x?ctx.lineTo(x,y):ctx.moveTo(x,y);} ctx.stroke(); }
+   } else if (a.style==='game'){
+    const [c0,c1,c2,c3,c4] = c, m = a.motif;
+    const sky = (top,bot)=>{ const g=ctx.createLinearGradient(0,0,0,S); g.addColorStop(0,top); g.addColorStop(1,bot); ctx.fillStyle=g; ctx.fillRect(0,0,S,S); };
+    const ridge = (base,amp,col,fr,ph)=>{ ctx.fillStyle=col; ctx.beginPath(); ctx.moveTo(0,S); for(let x=0;x<=S;x+=8){ const y=base - Math.abs(Math.sin(x*fr+ph))*amp - Math.sin(x*fr*3.1+ph)*amp*0.25; ctx.lineTo(x,y);} ctx.lineTo(S,S); ctx.fill(); };
+    if (m==='blocks'){ const n=12, st=S/n; for(let i=0;i<n;i++) for(let j=0;j<n;j++){ const top = j < n*0.45; let col = top ? '#8ecbff' : (j < n*0.45+1 ? c0 : (r()>.85?'#7d7d7d':c1)); if(!top && j>=n*0.45+1 && r()>.7) col=c2; ctx.fillStyle=col; ctx.fillRect(i*st,j*st,st,st); ctx.fillStyle='rgba(0,0,0,'+(r()*0.18)+')'; ctx.fillRect(i*st,j*st,st,st);} ctx.fillStyle='#fff6a8'; ctx.fillRect(S*0.68,S*0.12,st*1.4,st*1.4); }
+    else if (m==='skyline'){ sky(c4,c0); ctx.beginPath(); ctx.arc(S*0.5,S*0.62,S*0.22,0,7); ctx.fillStyle=c2; ctx.globalAlpha=.85; ctx.fill(); ctx.globalAlpha=1; let x=0; while(x<S){ const w=S*(0.04+r()*0.07), h=S*(0.12+r()*0.38); ctx.fillStyle=c1; ctx.fillRect(x,S*0.78-h,w-3,h+S); ctx.fillStyle='rgba(255,220,150,.55)'; for(let yy=S*0.78-h+10;yy<S*0.76;yy+=16) for(let xx=x+6;xx<x+w-10;xx+=12) if(r()>.6) ctx.fillRect(xx,yy,5,7); x+=w; } ctx.fillStyle=c4; ctx.fillRect(0,S*0.78,S,S); }
+    else if (m==='mountains'){ sky(c2,c0); ridge(S*0.62,S*0.28,c1,0.006,1); ridge(S*0.72,S*0.2,c4,0.009,3); ctx.fillStyle='rgba(255,255,255,.5)'; for(let k=0;k<90;k++){ ctx.fillRect(r()*S,r()*S*0.7,2,2+r()*6);} }
+    else if (m==='desert'){ sky(c1,c0); ctx.beginPath(); ctx.arc(S*0.5,S*0.6,S*0.16,0,7); ctx.fillStyle='#fff1c9'; ctx.fill(); ridge(S*0.7,S*0.12,c4,0.004,2); ridge(S*0.8,S*0.06,c2,0.011,5); }
+    else if (m==='hills'){ sky(c0,'#e8f6ff'); ridge(S*0.6,S*0.18,'#7fb3c7',0.005,0.5); ridge(S*0.72,S*0.1,c1,0.008,2); ridge(S*0.84,S*0.06,c4,0.012,4); }
+    else if (m==='ring'){ sky(c4,c0); for(let k=0;k<3;k++){ ctx.beginPath(); ctx.arc(S*0.5,S*0.5,S*(0.3+k*0.045),0,7); ctx.strokeStyle=c1; ctx.globalAlpha=0.9-k*0.3; ctx.lineWidth=S*0.012; ctx.stroke(); } ctx.globalAlpha=1; const g=ctx.createRadialGradient(S/2,S/2,S*0.1,S/2,S/2,S*0.5); g.addColorStop(0,'rgba(217,180,90,.35)'); g.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,S,S); }
+    else if (m==='forest'){ sky(c0,c2); for(let k=0;k<60;k++){ const x=r()*S, h=S*(0.2+r()*0.45), w=S*(0.04+r()*0.05); ctx.fillStyle = k<30 ? '#6d8a72' : c1; ctx.beginPath(); ctx.moveTo(x,S*0.9-h); ctx.lineTo(x-w,S); ctx.lineTo(x+w,S); ctx.fill(); } ctx.fillStyle=c4; ctx.fillRect(0,S*0.9,S,S); }
+    else if (m==='embers'){ sky(c0,c2); for(let k=0;k<160;k++){ const x=r()*S, y=r()*S, rr=1+r()*4; const g=ctx.createRadialGradient(x,y,0,x,y,rr*4); g.addColorStop(0,c1); g.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle=g; ctx.fillRect(x-rr*4,y-rr*4,rr*8,rr*8);} }
+    else if (m==='stars'){ sky(c4,c0); ctx.fillStyle=c2; for(let k=0;k<26;k++){ const x=r()*S,y=r()*S,R=S*(0.012+r()*0.03); ctx.beginPath(); for(let q=0;q<10;q++){ const ang=q*Math.PI/5-Math.PI/2, rr=q%2?R*0.45:R; ctx.lineTo(x+Math.cos(ang)*rr,y+Math.sin(ang)*rr);} ctx.fill(); } ctx.fillStyle=c1; ctx.fillRect(0,S*0.86,S,S); }
+    else if (m==='portals'){ ctx.fillStyle=c0; ctx.fillRect(0,0,S,S); ctx.strokeStyle=c4; ctx.lineWidth=3; for(let k=0;k<S;k+=S/8){ ctx.strokeRect(k,0,S/8,S); } for(const [x,col] of [[0.27,c1],[0.73,c2]]){ const g=ctx.createRadialGradient(S*x,S*0.55,S*0.02,S*x,S*0.55,S*0.16); g.addColorStop(0,'#fff'); g.addColorStop(1,col); ctx.fillStyle=g; ctx.beginPath(); ctx.ellipse(S*x,S*0.55,S*0.09,S*0.17,0,0,7); ctx.fill(); } }
+    else if (m==='neon'){ sky(c4,'#05030a'); ctx.strokeStyle=c1; ctx.globalAlpha=.6; ctx.lineWidth=2; for(let k=0;k<16;k++){ const y=S*0.62+k*k*S*0.0016; ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(S,y); ctx.stroke(); } for(let k=-10;k<=10;k++){ ctx.beginPath(); ctx.moveTo(S/2+k*S*0.02,S*0.62); ctx.lineTo(S/2+k*S*0.16,S); ctx.stroke(); } ctx.globalAlpha=1; ctx.fillStyle=c0; ctx.fillRect(0,S*0.06,S,S*0.33); ctx.fillStyle=c2; ctx.fillRect(0,S*0.39,S,S*0.012); }
+    // затемнение под подписи
+    const sh=ctx.createLinearGradient(0,0,0,S*0.42); sh.addColorStop(0,'rgba(0,0,0,.55)'); sh.addColorStop(1,'rgba(0,0,0,0)'); if (m!=='neon'){ ctx.fillStyle=sh; ctx.fillRect(0,0,S,S*0.42); }
+  }
+}
+
+// Надписи игрового диска: название, платформа, рейтинг, «DISC 1»
+function gameLabel(ctx,S,a){
+  const neon = a.motif==='neon', light = a.motif==='portals';
+  ctx.textAlign='center'; ctx.textBaseline='alphabetic';
+  ctx.shadowColor = light ? 'rgba(255,255,255,.6)' : 'rgba(0,0,0,.75)'; ctx.shadowBlur = 10;
+  ctx.fillStyle = neon ? a.c[3] : (light ? a.c[3] : '#fff');
+  // название: до двух строк, подгоняем размер под ширину
+  const words = a.title.split(' '); let lines=[a.title];
+  if (a.title.length > 14){ let best=1e9; for(let k=1;k<words.length;k++){ const l1=words.slice(0,k).join(' '), l2=words.slice(k).join(' '); const d=Math.max(l1.length,l2.length); if(d<best){best=d; lines=[l1,l2];} } }
+  let fs = S*0.085; const maxW = S*0.66;
+  ctx.font=`900 ${fs}px "Arial Black", Impact, sans-serif`;
+  for (const l of lines) while (ctx.measureText(l.toUpperCase()).width > maxW && fs>S*0.03){ fs-=2; ctx.font=`900 ${fs}px "Arial Black", Impact, sans-serif`; }
+  const y0 = lines.length===1 ? S*0.25 : S*0.2;
+  lines.forEach((l,k)=> ctx.fillText(l.toUpperCase(), S/2, y0 + k*fs*1.05));
+  ctx.shadowBlur = 6;
+  ctx.font=`600 ${S*0.026}px Helvetica, Arial`; ctx.fillStyle = light ? 'rgba(20,20,25,.75)' : 'rgba(255,255,255,.8)';
+  ctx.fillText(a.artist.toUpperCase(), S/2, y0 + lines.length*fs*1.05 + S*0.0);
+  ctx.shadowBlur = 0;
+}
+
+// Информация об игре, напечатанная на нижней части диска
+function infoBand(ctx,S,a){
+  ctx.save(); ctx.textAlign='center'; ctx.textBaseline='middle';
+  const g=ctx.createLinearGradient(0,S*0.66,0,S*0.72); g.addColorStop(0,'rgba(8,8,12,0)'); g.addColorStop(1,'rgba(8,8,12,.82)');
+  ctx.fillStyle=g; ctx.fillRect(0,S*0.66,S,S*0.06); ctx.fillStyle='rgba(8,8,12,.82)'; ctx.fillRect(0,S*0.72,S,S*0.28);
+  ctx.fillStyle=a.c[1]; ctx.fillRect(S*0.3,S*0.705,S*0.4,S*0.004);
+  const line=(txt,y,size,weight,col,maxW)=>{ let f=size; ctx.font=`${weight} ${f}px Helvetica, Arial, sans-serif`; while(ctx.measureText(txt).width>maxW && f>S*0.014){ f-=1; ctx.font=`${weight} ${f}px Helvetica, Arial, sans-serif`; } ctx.fillStyle=col; ctx.fillText(txt,S/2,y); };
+  const lab=(k,v,y,maxW)=> line(k+': '+v, y, S*0.024, 500, 'rgba(255,255,255,.88)', maxW);
+  lab('Разработчик', a.dev, S*0.738, S*0.78);
+  lab('Издатель', a.pub, S*0.771, S*0.76);
+  lab('Дата выхода', a.date, S*0.804, S*0.73);
+  lab('Жанр', a.genre, S*0.837, S*0.69);
+  lab('Автор', a.who, S*0.870, S*0.64);
+  if (a.sales) line('Продажи: '+a.sales.replace(' (вся серия)','*').replace(' (на 2011)','*')+'  ·  Metacritic: '+a.mc, S*0.903, S*0.023, 700, '#ffe08a', S*0.6);
+  const v=a.voice||{}; const vs = (v.chars||v.lines) ? 'Озвучено: '+[v.chars?v.chars+' '+plural(v.chars,'персонаж','персонажа','персонажей'):'', v.lines?v.lines+' '+plural(v.lines,'реплика','реплики','реплик'):''].filter(Boolean).join(', ') : a.plat;
+  line(vs, S*0.933, S*0.018, 700, (v.chars||v.lines) ? a.glow : 'rgba(255,255,255,.65)', S*0.5);
+  line('РУССКАЯ ОЗВУЧКА · '+STUDIO.name.toUpperCase(), S*0.958, S*0.014, 800, 'rgba(255,255,255,.55)', S*0.4);
+  // значок главной награды
+  if (a.badge){
+    const bx=S*0.165, by=S*0.56, br=S*0.062;
+    ctx.save(); ctx.shadowColor='rgba(0,0,0,.6)'; ctx.shadowBlur=10;
+    const gg=ctx.createRadialGradient(bx-br*0.3,by-br*0.3,br*0.1,bx,by,br); gg.addColorStop(0,'#fff1b0'); gg.addColorStop(.6,'#e0b23a'); gg.addColorStop(1,'#9a6c12');
+    ctx.fillStyle=gg; ctx.beginPath(); for(let q=0;q<24;q++){ const ang=q*Math.PI/12, rr=q%2?br*0.9:br; ctx.lineTo(bx+Math.cos(ang)*rr, by+Math.sin(ang)*rr);} ctx.closePath(); ctx.fill(); ctx.restore();
+    ctx.strokeStyle='rgba(90,55,5,.6)'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(bx,by,br*0.72,0,Math.PI*2); ctx.stroke();
+    ctx.fillStyle='#3a2604'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.font=`900 ${S*0.024}px Arial Black, Arial`; ctx.fillText(a.badge[0], bx, by-br*0.2);
+    ctx.font=`800 ${S*0.019}px Arial, sans-serif`; ctx.fillText(a.badge[1], bx, by+br*0.28);
+  }
+  // рейтинг
+  const rx=S*0.80, ry=S*0.52, rw=S*0.075;
+  ctx.fillStyle='#fff'; ctx.fillRect(rx,ry,rw,rw*1.15); ctx.fillStyle='#111'; ctx.fillRect(rx+3,ry+3,rw-6,rw*1.15-6);
+  ctx.fillStyle='#fff'; ctx.font=`900 ${S*0.03}px Arial Black, Arial`; ctx.fillText(a.rate||'12+', rx+rw/2, ry+rw*0.58);
+  ctx.restore();
+}
+
+function discTexture(a, i){
+  const S=1024, cv=document.createElement('canvas'); cv.width=cv.height=S; const ctx=cv.getContext('2d');
+  const finish = (img)=>{
+    ctx.clearRect(0,0,S,S);
+    ctx.save(); ctx.beginPath(); ctx.arc(S/2,S/2,S/2,0,7); ctx.clip();
+    if (img && img.width/img.height > 1.6){
+      // широкий логотип: нарисованный фон + логотип сверху
+      drawArt(ctx,S,a,i*7); const w=S*0.66, h=w*img.height/img.width;
+      ctx.shadowColor='rgba(0,0,0,.6)'; ctx.shadowBlur=14; ctx.drawImage(img,(S-w)/2,S*0.24-h/2,w,h); ctx.shadowBlur=0;
+    } else if (img){
+      // обложка: квадрат ближе к верху, где обычно логотип игры
+      const m=Math.min(img.width,img.height); ctx.fillStyle='#000'; ctx.fillRect(0,0,S,S);
+      ctx.drawImage(img,(img.width-m)/2,(img.height-m)*0.3,m,m,0,0,S,S);
+    } else drawArt(ctx,S,a,i*7);
+    // подпись на диске
+    if (a.style==='game') { if (!img) gameLabel(ctx,S,a); infoBand(ctx,S,a); } else {
+    ctx.font=`600 ${S*0.032}px Helvetica, Arial`; ctx.textAlign='center';
+    ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.shadowColor='rgba(0,0,0,.6)'; ctx.shadowBlur=6;
+    ctx.fillText(a.artist.toUpperCase(), S/2, S*0.27); ctx.font=`italic ${S*0.03}px Georgia, serif`; ctx.fillText(a.title, S/2, S*0.80);
+    ctx.shadowBlur=0; }
+    // прозрачная зона хаба
+    ctx.globalCompositeOperation='destination-out'; ctx.beginPath(); ctx.arc(S/2,S/2,S*0.17,0,7); ctx.fill();
+    ctx.globalCompositeOperation='source-over';
+    ctx.fillStyle='rgba(210,215,225,.55)'; const TAU=Math.PI*2; ctx.beginPath(); ctx.arc(S/2,S/2,S*0.17,0,TAU); ctx.moveTo(S/2+S*0.075,S/2); ctx.arc(S/2,S/2,S*0.075,0,TAU,true); ctx.fill('evenodd');
+    ctx.strokeStyle='rgba(255,255,255,.5)'; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(S/2,S/2,S*0.12,0,7); ctx.stroke();
+    ctx.globalCompositeOperation='destination-out'; ctx.beginPath(); ctx.arc(S/2,S/2,S*0.075,0,7); ctx.fill();
+    ctx.globalCompositeOperation='source-over';
+    // внешний ободок
+    ctx.strokeStyle='rgba(220,225,235,.6)'; ctx.lineWidth=S*0.012; ctx.beginPath(); ctx.arc(S/2,S/2,S/2-S*0.006,0,7); ctx.stroke();
+    ctx.restore();
+    tex.needsUpdate = true;
+  };
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  finish(null);
+  if (a.img){ LOAD.n++; const im=new Image(); im.crossOrigin='anonymous'; im.onload=()=>{ finish(im); loadStep(); }; im.onerror=loadStep; im.src=a.img; }
+  return tex;
+}
+
+function spineTexture(a){
+  const W=64, H=1024, cv=document.createElement('canvas'); cv.width=W; cv.height=H; const ctx=cv.getContext('2d');
+  ctx.fillStyle='#17171a'; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle=a.c[0]; ctx.fillRect(0,0,W,H*0.12);
+  ctx.fillStyle=a.c[1]; ctx.fillRect(0,H*0.12,W,4);
+  ctx.save(); ctx.translate(W/2,H*0.16); ctx.rotate(Math.PI/2); ctx.textBaseline='middle';
+  ctx.fillStyle='#eee'; ctx.font='600 30px Georgia, serif'; ctx.fillText(a.title, 0, 0);
+  const tw = ctx.measureText(a.title).width;
+  ctx.fillStyle='rgba(255,255,255,.6)'; ctx.font='26px Helvetica, Arial'; ctx.fillText(a.artist, tw+36, 1);
+  ctx.restore();
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy=8; return t;
+}
+
+// ---------- Сцена
+const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(32, innerWidth/innerHeight, 0.05, 100);
+camera.position.set(0,0,5.6);
+
+scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+const key = new THREE.DirectionalLight(0xffffff, 1.4); key.position.set(3,4,5); scene.add(key);
+const rim = new THREE.DirectionalLight(0x8fb0ff, 0.9); rim.position.set(-4,-1,-3); scene.add(rim);
+
+// ---------- Частицы и свет цвета игры
+const glowLight = new THREE.PointLight(0xffffff, 0, 8, 1.6); glowLight.position.set(0,0,2); scene.add(glowLight);
+const PN = 520, pPos = new Float32Array(PN*3), pSeed = new Float32Array(PN);
+for (let i=0;i<PN;i++){ pPos[i*3]=(Math.random()-0.5)*14; pPos[i*3+1]=(Math.random()-0.5)*9; pPos[i*3+2]=-6+Math.random()*9; pSeed[i]=Math.random(); }
+const pGeo = new THREE.BufferGeometry(); pGeo.setAttribute('position', new THREE.BufferAttribute(pPos,3));
+const dotCv = document.createElement('canvas'); dotCv.width=dotCv.height=64; { const x=dotCv.getContext('2d'); const g=x.createRadialGradient(32,32,0,32,32,32); g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(.3,'rgba(255,255,255,.5)'); g.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=g; x.fillRect(0,0,64,64); }
+const pMat = new THREE.PointsMaterial({ size:0.05, map:new THREE.CanvasTexture(dotCv), transparent:true, opacity:0.35, depthWrite:false, blending:THREE.AdditiveBlending, color:0x8fb0ff, sizeAttenuation:true });
+const particles = new THREE.Points(pGeo, pMat); scene.add(particles);
+const baseCol = new THREE.Color(0x8fb0ff), targetCol = new THREE.Color(0x8fb0ff);
+
+// ---------- Коробка CD (jewel case)
+const CW=1.42, CH=1.25, CD=0.1;
+const geo = {
+  tray: new THREE.BoxGeometry(CW-0.03, CH-0.03, 0.035),
+  lidFront: new THREE.BoxGeometry(CW, CH, 0.012),
+  flange: new THREE.BoxGeometry(CW-0.1, 0.012, CD),
+  disc: new THREE.CircleGeometry(0.585, 96),
+  hub: new THREE.CylinderGeometry(0.05, 0.055, 0.03, 12),
+  spineSide: new THREE.PlaneGeometry(CD-0.012, CH-0.02),
+  spineFront: new THREE.PlaneGeometry(0.075, CH-0.06),
+  notch: new THREE.TorusGeometry(0.66, 0.012, 6, 24, 0.55),
+  hit: new THREE.BoxGeometry(CW, CH, CD),
+  edges: new THREE.EdgesGeometry(new THREE.BoxGeometry(CW, CH, CD)),
+};
+
+const cases = [];
+const hitMeshes = [];
+ALBUMS.forEach((a,i)=>{
+  const mats = {
+    tray: new THREE.MeshPhysicalMaterial({ color:0x060607, roughness:0.35, metalness:0, clearcoat:0.6, clearcoatRoughness:0.25, envMapIntensity:0.35, transparent:true, opacity:0.96 }),
+    lid: new THREE.MeshPhysicalMaterial({ color:0xffffff, roughness:0.05, metalness:0, clearcoat:1, clearcoatRoughness:0.03, transparent:true, opacity:0.06, envMapIntensity:0.9, depthWrite:false, side:THREE.DoubleSide }),
+    flange: new THREE.MeshPhysicalMaterial({ color:0xe8eef8, roughness:0.08, transparent:true, opacity:0.22, envMapIntensity:1, depthWrite:false }),
+    disc: new THREE.MeshPhysicalMaterial({ map:discTexture(a,i), roughness:0.28, metalness:0.15, clearcoat:0.8, transparent:true, alphaTest:0.02, side:THREE.DoubleSide, iridescence:0.35 }),
+    hub: new THREE.MeshStandardMaterial({ color:0x1c1c20, roughness:0.4, transparent:true }),
+    spine: new THREE.MeshStandardMaterial({ map:spineTexture(a), roughness:0.6, transparent:true }),
+    edge: new THREE.LineBasicMaterial({ color:0xffffff, transparent:true, opacity:0.28, depthWrite:false }),
+  };
+  const base = { tray:0.96, lid:0.06, flange:0.22, disc:1, hub:1, spine:1, edge:0.28 };
+
+  const g = new THREE.Group();
+  const body = new THREE.Group(); g.add(body);   // вращается в режиме просмотра
+
+  const tray = new THREE.Mesh(geo.tray, mats.tray); tray.position.z = -CD/2 + 0.02; body.add(tray);
+  const hub = new THREE.Mesh(geo.hub, mats.hub); hub.rotation.x = Math.PI/2; hub.position.set(0.04,0,-0.012); /* втулка скрыта: в отверстии виден тёмный лоток */
+  for (let k=0;k<4;k++){ const n=new THREE.Mesh(geo.notch, mats.hub); n.position.set(0.04,0,-0.028); n.rotation.z = k*Math.PI/2 + Math.PI/4 - 0.275; body.add(n); }
+  const disc = new THREE.Mesh(geo.disc, mats.disc); disc.position.set(0.04,0,-0.006); body.add(disc);
+  const sF = new THREE.Mesh(geo.spineFront, mats.spine); sF.position.set(-CW/2+0.055,0,-0.0); body.add(sF);
+  const sS = new THREE.Mesh(geo.spineSide, mats.spine); sS.rotation.y = -Math.PI/2; sS.rotation.z = 0; sS.position.set(-CW/2-0.001,0,0); body.add(sS);
+  const fl1 = new THREE.Mesh(geo.flange, mats.flange); fl1.position.set(0.05, CH/2-0.006, 0); body.add(fl1);
+  const fl2 = fl1.clone(); fl2.position.y = -CH/2+0.006; body.add(fl2);
+
+  // Крышка на петле слева
+  const hinge = new THREE.Group(); hinge.position.set(-CW/2, 0, CD/2); body.add(hinge);
+  const lid = new THREE.Mesh(geo.lidFront, mats.lid); lid.position.set(CW/2, 0, -0.006); lid.renderOrder = 2; hinge.add(lid);
+  const lidEdge = new THREE.LineSegments(new THREE.EdgesGeometry(geo.lidFront), mats.edge); lidEdge.position.copy(lid.position); hinge.add(lidEdge);
+  const edges = new THREE.LineSegments(geo.edges, mats.edge); body.add(edges);
+
+  const hit = new THREE.Mesh(geo.hit, new THREE.MeshBasicMaterial({ visible:false })); hit.userData.index = i; body.add(hit); hitMeshes.push(hit);
+
+  scene.add(g);
+  cases.push({ disc, spin:0, g, body, hinge, mats, base, fade:1, fadeT:1, lid:0, lidT:0, hover:0, pos:new THREE.Vector3(0,0,-20), quat:new THREE.Quaternion() });
+});
+
+// ---------- Раскладки
+const tmpE = new THREE.Euler(), tmpQ = new THREE.Quaternion(), tmpQ2 = new THREE.Quaternion(), tmpV = new THREE.Vector3();
+const Z = new THREE.Vector3(0,0,1), Y = new THREE.Vector3(0,1,0), X = new THREE.Vector3(1,0,0);
+
+const LAYOUTS = {
+  skewed(d, out){
+    out.p.set(-0.8 + d*0.6, -0.6 + d*0.42, 1.7 - d*0.95);
+    out.q.setFromEuler(tmpE.set(0.02, 0.38, 0.0));
+    out.f = d < -2.2 ? 0 : 1;
+  },
+  wave(d, out){
+    const a = d*0.62, R = 0.55;
+    tmpV.set(Math.cos(a)*R, d*0.36, Math.sin(a)*R);
+    tmpQ.setFromAxisAngle(Z, 0.42);                    // наклон спирали
+    out.p.copy(tmpV).applyQuaternion(tmpQ); out.p.y -= 0.1;
+    tmpQ2.setFromAxisAngle(Y, -a + Math.PI*0.5);
+    out.q.copy(tmpQ).multiply(tmpQ2).multiply(new THREE.Quaternion().setFromAxisAngle(X, -0.95));
+    out.f = Math.abs(d) > 9 ? 0 : 1;
+  },
+  shelf(d, out){
+    out.p.set(d*0.52, 0.05, 0);
+    out.q.setFromEuler(tmpE.set(0, Math.PI/2, 0));
+    out.f = Math.abs(d) > 11 ? 0 : 1;
+  },
+  arc(d, out){
+    const R = 4.6, a = d*0.34;
+    tmpV.set(Math.sin(a)*R, 0, -Math.cos(a)*R + R - 0.4);
+    tmpQ.setFromAxisAngle(Z, 0.28);
+    out.p.copy(tmpV).applyQuaternion(tmpQ); out.p.y -= 0.15;
+    tmpQ2.setFromAxisAngle(Y, -a);
+    out.q.copy(tmpQ).multiply(tmpQ2).multiply(new THREE.Quaternion().setFromAxisAngle(X, 0.12));
+    out.f = Math.abs(a) > 1.45 ? 0 : 1;
+  },
+};
+const START = { skewed:0, wave:N/2, shelf:N/2-0.5, arc:N/2-0.5 };
+
+// ---------- Состояние
+let layout = 'skewed';
+let scroll = 0, scrollT = 0, vel = 0;
+let selected = -1;
+let yaw = 0, pitch = 0, yawT = 0, pitchT = 0;
+let openT = 0;
+let hovered = -1;
+
+const bar = document.getElementById('bar'), back = document.getElementById('back'), hint = document.getElementById('hint');
+bar.querySelectorAll('button').forEach(b=> b.onclick = ()=>{
+  if (b.dataset.l === layout) return;
+  layout = b.dataset.l; scrollT = START[layout];
+  bar.querySelectorAll('button').forEach(x=>x.classList.toggle('on', x===b));
+});
+
+const $ = id => document.getElementById(id);
+// шапка студии
+$('bName').textContent = STUDIO.name; $('bTag').textContent = STUDIO.tagline;
+const BASE_TITLE = STUDIO.name + ' — русская озвучка игр'; document.title = BASE_TITLE;
+const ICONS = {
+  boosty:  'M2.661 14.337 6.801 0h6.362L11.88 4.444l-.038.077-3.378 11.733h3.15c-1.321 3.289-2.35 5.867-3.086 7.733-5.816-.063-7.442-4.228-6.02-9.155M8.554 24l7.67-11.035h-3.25l2.83-7.073c4.852.508 7.137 4.33 5.791 8.952C20.16 19.81 14.344 24 8.68 24h-.127z',
+  patreon: 'M22.957 7.21c-.004-3.064-2.391-5.576-5.191-6.482-3.478-1.125-8.064-.962-11.384.604C2.357 3.231 1.093 7.391 1.046 11.54c-.039 3.411.302 12.396 5.369 12.46 3.765.047 4.326-4.804 6.068-7.141 1.24-1.662 2.836-2.132 4.801-2.618 3.376-.836 5.678-3.501 5.673-7.031Z',
+  donationalerts: 'M12 21.35 10.55 20.03C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54z',
+  link:    'M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42L17.59 5H14zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z',
+};
+const svgIcon = key => { const ns='http://www.w3.org/2000/svg', sv=document.createElementNS(ns,'svg'); sv.setAttribute('viewBox','0 0 24 24'); const pa=document.createElementNS(ns,'path'); pa.setAttribute('d', ICONS[key]||ICONS.link); sv.append(pa); return sv; };
+$('supAbout').textContent = STUDIO.about || '';
+const supPlats = $('supPlats');
+for (const sp of STUDIO.support){
+  const key = (sp.icon || sp.label).toLowerCase().replace(/[^a-z]/g,'');
+  const el = document.createElement(sp.url ? 'a' : 'div'); el.className = 'plat' + (sp.url ? '' : ' soon');
+  if (sp.url){ el.href = sp.url; el.target = '_blank'; el.rel = 'noopener'; el.onclick = ()=>track('support', { platform: sp.label }); }
+  const t = document.createElement('span'); t.textContent = sp.label; const sm = document.createElement('small'); sm.textContent = sp.url ? '↗' : 'скоро';
+  el.append(svgIcon(key), t, sm); supPlats.append(el);
+}
+const backers = $('supBackers');
+if (SUPPORTERS.length){ backers.className='backers'; for (const b of SUPPORTERS){ const d=document.createElement('span'); d.className='backer'; d.textContent=b.name; if (b.note){ const sm=document.createElement('small'); sm.textContent=b.note; d.append(sm); } backers.append(d); } }
+else { const pp=document.createElement('p'); pp.className='empty'; pp.textContent='Пока здесь пусто — станьте первым, кто поддержит студию.'; backers.append(pp); }
+const openSup = e=>{ e && e.stopPropagation(); $('supSheet').classList.add('open'); };
+$('supBtn').onclick = openSup; $('vSup').onclick = openSup;
+$('supClose').onclick = ()=> $('supSheet').classList.remove('open');
+$('supSheet').onclick = e=>{ if (e.target.id==='supSheet') $('supSheet').classList.remove('open'); };
+// отзывы
+const revList = $('revList');
+if (REVIEWS.length){ for (const r of REVIEWS){ const d=document.createElement('div'); d.className='rev'; const b=document.createElement('b'); b.textContent=r.name; const sm=document.createElement('small'); sm.textContent=r.game||''; const pp=document.createElement('p'); pp.textContent=r.text; d.append(b,sm,pp); revList.append(d); } }
+else { const pp=document.createElement('p'); pp.className='empty'; pp.textContent='Пока нет отзывов. Послушайте озвучку и напишите, что думаете — лучшие отзывы появятся здесь.'; revList.append(pp);
+  if (STUDIO.contact){ const a=document.createElement('a'); a.className='pill'; a.href=STUDIO.contact; a.target='_blank'; a.rel='noopener'; a.textContent='Оставить отзыв'; a.style.marginTop='12px'; a.style.display='inline-block'; revList.append(a); } }
+$('revBtn').onclick = ()=> $('revSheet').classList.add('open');
+$('revClose').onclick = ()=> $('revSheet').classList.remove('open');
+$('revSheet').onclick = e=>{ if (e.target.id==='revSheet') $('revSheet').classList.remove('open'); };
+
+// ---------- Звук: отрывок озвучки
+let actx=null, master, voiceBus, analyser, freq, voiceEl, level=0, voiceOk=false;
+let volume = 0.8;
+function ensureAudio(){
+  if (actx) { actx.resume(); return; }
+  actx = new (window.AudioContext||window.webkitAudioContext)();
+  master = actx.createGain(); master.gain.value = volume; master.connect(actx.destination);
+  analyser = actx.createAnalyser(); analyser.fftSize = 128; analyser.smoothingTimeConstant = 0.75; freq = new Uint8Array(analyser.frequencyBinCount);
+  voiceBus = actx.createGain(); voiceBus.connect(analyser); analyser.connect(master);
+  voiceEl = new Audio(); voiceEl.preload = 'auto';
+  actx.createMediaElementSource(voiceEl).connect(voiceBus);
+  voiceEl.addEventListener('play', ()=>{ setIcon(true); });
+  voiceEl.addEventListener('pause', ()=>{ setIcon(false); });
+  voiceEl.addEventListener('ended', ()=>{ setIcon(false); });
+    voiceEl.addEventListener('error', ()=>{ voiceOk=false; $('vPlay').disabled=true; setIcon(false); $('vNote').textContent='Отрывок озвучки скоро появится.'; });
+  voiceEl.addEventListener('canplay', ()=>{ voiceOk=true; $('vPlay').disabled=false; $('vNote').textContent=''; });
+}
+function setIcon(playing){ $('vIcon').setAttribute('d', playing ? 'M4 2.5h3v11H4zM9 2.5h3v11H9z' : 'M4 2.5v11l9-5.5z'); $('vPlay').setAttribute('aria-label', playing ? 'Пауза' : 'Слушать отрывок'); }
+$('vPlay').onclick = ()=>{ ensureAudio(); if (!voiceOk) return; if (voiceEl.paused){ voiceEl.play().catch(()=>{}); if (selected>=0) track('play', { game: ALBUMS[selected].id }); } else voiceEl.pause(); };
+
+const infoEl = document.getElementById('info');
+function showInfo(a){
+  document.getElementById('iTitle').textContent = a.title;
+  const sub = document.getElementById('iSub'); sub.textContent = a.plat || '';
+  const r = document.createElement('span'); r.className='rate'; r.textContent = a.rate||''; document.getElementById('iTitle').appendChild(r);
+  infoEl.style.setProperty('--acc', a.glow);
+  const v = a.voice || {};
+  const parts = [v.chars ? '<b>'+v.chars+'</b> '+plural(v.chars,'персонаж','персонажа','персонажей') : '', v.lines ? '<b>'+v.lines+'</b> '+plural(v.lines,'реплика','реплики','реплик') : ''].filter(Boolean);
+  $('vStat').innerHTML = parts.length ? 'Озвучено: '+parts.join(', ') : 'Озвучено: <span style="opacity:.5">цифры скоро</span>';
+  const dlb = $('vDl'); dlb.onclick = ()=>{ if (v.download) track('download', { game: a.id }); };
+  if (v.download){ dlb.href = v.download; dlb.className='btn dl'; dlb.textContent='Скачать озвучку'; dlb.removeAttribute('aria-disabled'); }
+  else { dlb.removeAttribute('href'); dlb.className='btn off'; dlb.textContent='Скачать — скоро'; dlb.setAttribute('aria-disabled','true'); }
+  $('facts').open = innerWidth/innerHeight >= 1.3;
+  $('vNote').textContent=''; $('vPlay').disabled = false; setIcon(false);
+  const rows = [['Разработчик',a.dev],['Издатель',a.pub],['Дата выхода',a.date],['Жанр',a.genre],['Автор',a.who],['Продажи',a.sales ? a.sales+' копий' : '']].filter(x=>x[1]);
+  const dl = document.getElementById('iList'); dl.textContent='';
+  for (const [k,v] of rows){ const dt=document.createElement('dt'); dt.textContent=k; const dd=document.createElement('dd'); dd.textContent=v; dl.append(dt,dd); }
+  if (a.awards && a.awards.length){
+    const dt=document.createElement('dt'); dt.textContent='Награды'; const dd=document.createElement('dd'); const ul=document.createElement('ul'); ul.className='aw';
+    for (const x of a.awards){ const li=document.createElement('li'); li.textContent=x; ul.append(li); }
+    dd.append(ul); dl.append(dt,dd);
+  }
+  if (a.mc){
+    const dt=document.createElement('dt'); dt.textContent='Оценка'; const dd=document.createElement('dd');
+    const b=document.createElement('span'); b.className='mc'; b.textContent=a.mc; b.style.background = a.mc>=90 ? '#3bb54a' : a.mc>=75 ? '#7cc142' : '#f0c330';
+    const bar=document.createElement('span'); bar.className='mcbar'; const fill=document.createElement('i'); fill.style.width=a.mc+'%'; fill.style.background=b.style.background; bar.append(fill);
+    const note=document.createElement('span'); note.className='mcn'; note.textContent='Metacritic · '+a.mcp;
+    dd.append(b, bar, note); dl.append(dt,dd);
+  }
+  infoEl.classList.add('show');
+}
+const artCache = {};
+function gameArt(i){
+  const a = ALBUMS[i];
+  if (!artCache[i]){ const S=1024, cv=document.createElement('canvas'); cv.width=cv.height=S; drawArt(cv.getContext("2d"), S, a, i*7); artCache[i]=cv.toDataURL('image/jpeg',0.85); }
+  return artCache[i];
+}
+function select(i){
+  track('open', { game: ALBUMS[i].id });
+  document.title = ALBUMS[i].title + ' — русская озвучка · ' + STUDIO.name;
+  history.replaceState(null, '', '#' + ALBUMS[i].id); $('legal').classList.add('hide');
+  const artEl=$('art'); artEl.style.backgroundImage = `url("${gameArt(i)}")`; artEl.classList.add('on');
+  if (ALBUMS[i].img){ const im=new Image(); im.onload=()=>{ if (selected===i && im.width/im.height<1.6) artEl.style.backgroundImage=`url("${im.src}")`; }; im.src=ALBUMS[i].img; }
+  showInfo(ALBUMS[i]);
+  const a = ALBUMS[i];
+  ensureAudio(); voiceOk=false;
+  if (a.voice && a.voice.sample){ voiceEl.src = a.voice.sample; voiceEl.currentTime = 0; voiceEl.play().catch(()=>{}); }
+  $('glow').style.background = `radial-gradient(ellipse 55% 45% at ${innerWidth/innerHeight>=1.3?'60%':'50%'} ${innerWidth/innerHeight>=1.3?'48%':'30%'}, ${a.glow}2e, transparent 70%)`; $('glow').classList.add('on');
+  targetCol.set(a.glow).lerp(new THREE.Color(0xffffff), 0.45); $('top').classList.add('hide');
+  selected = i; yaw = yawT = 0; pitch = pitchT = 0;
+  yawT = 0; openT = 0;
+  bar.classList.add('hide'); $('dock').classList.add('show'); hint.style.opacity = 0;
+  setTimeout(()=>{ if (selected === i) openT = 1; }, 900);
+}
+function deselect(){
+  if (selected < 0) return;
+  cases[selected].lidT = 0; selected = -1; openT = 0; infoEl.classList.remove('show');
+  document.title = BASE_TITLE; history.replaceState(null, '', location.pathname + location.search); $('legal').classList.remove('hide');
+  if (voiceEl) voiceEl.pause(); $('glow').classList.remove('on'); $('art').classList.remove('on'); targetCol.copy(baseCol); $('top').classList.remove('hide');
+  bar.classList.remove('hide'); $('dock').classList.remove('show');
+}
+back.onclick = deselect;
+addEventListener('keydown', e=>{
+  if (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) return;
+  const openSheet = document.querySelector('.sheet.open');
+  if (e.key==='Escape'){ if (openSheet) openSheet.classList.remove('open'); else deselect(); return; }
+  if (openSheet) return;
+  if (selected<0){
+    if (e.key==='ArrowRight'||e.key==='ArrowDown'){ e.preventDefault(); scrollT = Math.min(N-1, Math.round(scrollT)+1); hint.style.opacity = 0; }
+    if (e.key==='ArrowLeft'||e.key==='ArrowUp'){ e.preventDefault(); scrollT = Math.max(0, Math.round(scrollT)-1); hint.style.opacity = 0; }
+    if (e.key==='Home'){ scrollT = 0; } if (e.key==='End'){ scrollT = N-1; }
+    if ((e.key==='Enter'||e.key===' ') && !e.target.closest('button,a,summary')){ e.preventDefault(); select(THREE.MathUtils.clamp(Math.round(scrollT),0,N-1)); }
+  } else {
+    if (e.key===' ' && !e.target.closest('button,a,summary')){ e.preventDefault(); $('vPlay').click(); }
+    if (e.key==='ArrowLeft') yawT -= 0.4; if (e.key==='ArrowRight') yawT += 0.4;
+  }
+});
+
+// ---------- Ввод
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(-9,-9);
+let down = null, moved = 0, lastX = 0, lastY = 0, dragging = false;
+const cvs = renderer.domElement;
+
+addEventListener('wheel', e=>{
+  e.preventDefault();
+  if (selected >= 0){ yawT += e.deltaY*0.003; return; }
+  scrollT = THREE.MathUtils.clamp(scrollT + (e.deltaY + e.deltaX)*0.0025, -0.4, N-0.6);
+  hint.style.opacity = 0;
+}, { passive:false });
+
+cvs.addEventListener('pointerdown', e=>{ mouse.set(e.clientX/innerWidth*2-1, -(e.clientY/innerHeight)*2+1); down = {x:e.clientX, y:e.clientY}; lastX=e.clientX; lastY=e.clientY; moved=0; dragging=true; cvs.setPointerCapture(e.pointerId); vel=0; });
+cvs.addEventListener('pointermove', e=>{
+  mouse.set(e.clientX/innerWidth*2-1, -(e.clientY/innerHeight)*2+1);
+  if (!dragging) return;
+  const dx = e.clientX-lastX, dy = e.clientY-lastY; lastX=e.clientX; lastY=e.clientY; moved += Math.abs(dx)+Math.abs(dy);
+  if (selected >= 0){ yawT += dx*0.008; pitchT = THREE.MathUtils.clamp(pitchT + dy*0.006, -1.2, 1.2); }
+  else { const dd = (layout==='skewed' ? (-dy+dx) : (layout==='wave' ? dy : -dx)) * 0.006; scrollT = THREE.MathUtils.clamp(scrollT + dd, -0.4, N-0.6); vel = dd; }
+});
+cvs.addEventListener('pointerup', e=>{
+  dragging = false;
+  mouse.set(e.clientX/innerWidth*2-1, -(e.clientY/innerHeight)*2+1);
+  if (e.pointerType !== 'mouse') setTimeout(()=>mouse.set(-9,-9), 0);
+  if (moved < 6){
+    if (selected >= 0){
+      ray.setFromCamera(mouse, camera);
+      if (ray.intersectObject(hitMeshes[selected]).length) openT = openT>0.5 ? 0 : 1; else deselect();
+    } else {
+      ray.setFromCamera(mouse, camera);
+      const h = ray.intersectObjects(hitMeshes.filter((m,i)=>cases[i].fade>0.5), false)[0];
+      if (h) select(h.object.userData.index);
+    }
+  } else if (selected < 0) { scrollT = THREE.MathUtils.clamp(scrollT + vel*12, -0.4, N-0.6); }
+});
+cvs.addEventListener('pointerleave', ()=>{ mouse.set(-9,-9); });
+
+addEventListener('resize', ()=>{ camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); fitCamera(); });
+function fitCamera(){ camera.position.z = 5.6 * Math.max(1, 1.45 / camera.aspect); }
+fitCamera();
+
+// ---------- Анимация
+const out = { p:new THREE.Vector3(), q:new THREE.Quaternion(), f:1 };
+const clock = new THREE.Clock();
+const detailPos = new THREE.Vector3(0, 0.12, 2.6);
+const tq = new THREE.Quaternion(), hoverOffset = new THREE.Vector3();
+
+function setFade(c, f){
+  for (const k in c.mats) c.mats[k].opacity = c.base[k]*f;
+  c.g.visible = f > 0.005;
+}
+
+function tick(){
+  const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+  const k = 1 - Math.exp(-dt*(REDUCED ? 16 : 5.5)), kf = 1 - Math.exp(-dt*(REDUCED ? 20 : 9));
+  if (!dragging && selected < 0) scrollT = THREE.MathUtils.clamp(scrollT, 0, N-1);
+  scroll += (scrollT - scroll) * kf;
+  yaw += (yawT - yaw) * kf; pitch += (pitchT - pitch) * kf;
+
+  // hover
+  if (selected < 0){
+    ray.setFromCamera(mouse, camera);
+    const h = ray.intersectObjects(hitMeshes.filter((m,i)=>cases[i].fade>0.5), false)[0];
+    hovered = h ? h.object.userData.index : -1;
+  } else hovered = -1;
+  cvs.style.cursor = hovered>=0 ? 'pointer' : (selected>=0 ? (dragging?'grabbing':'grab') : (dragging?'grabbing':'default'));
+
+  cases.forEach((c,i)=>{
+    if (selected === i){
+      // расстояние, при котором раскрытая коробка (2×ширины) помещается в экран
+      const vh = 2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
+      const need = Math.max((CW*2.3)/(vh*camera.aspect), (CH*1.5)/vh);
+      const narrow = camera.aspect < 1.3, n2 = need * (narrow ? 1.75 : 1.12);
+      out.p.set(narrow ? 0 : n2*vh*camera.aspect*0.13, narrow ? n2*vh*0.27 : 0.02, camera.position.z - n2); if (!REDUCED) out.p.y += Math.sin(t*1.2)*0.03;
+      const sway = REDUCED ? 0 : 1; tq.setFromEuler(tmpE.set(pitch + Math.sin(t*0.7)*0.03*sway, yaw + Math.sin(t*0.5)*0.06*sway, 0));
+      out.q.copy(tq);
+      // при открытии смещаем, чтобы раскрытая коробка была по центру
+      out.p.x += (CW/2) * c.lid * Math.cos(yaw);
+      c.fadeT = 1; c.lidT = openT;
+    } else {
+      LAYOUTS[layout](i - scroll, out);
+      c.fadeT = selected >= 0 ? 0 : out.f;
+      c.lidT = 0;
+      if (selected >= 0){ out.p.z -= 4; }
+      // наведение: коробка выезжает вперёд
+      c.hover += ((hovered===i?1:0) - c.hover) * kf;
+      hoverOffset.set(0,0,0.22*c.hover).applyQuaternion(out.q); out.p.add(hoverOffset);
+    }
+    c.pos.lerp(out.p, k); c.quat.slerp(out.q, k);
+    c.g.position.copy(c.pos); c.g.quaternion.copy(c.quat);
+    c.fade += (c.fadeT - c.fade) * kf; setFade(c, c.fade);
+    c.lid += (c.lidT - c.lid) * (1 - Math.exp(-dt*3.2));
+    c.hinge.rotation.y = -c.lid * Math.PI * 0.985;
+    // диск крутится, пока открыта коробка (быстрее — когда звучит озвучка)
+    const spinT = selected===i ? (voiceEl && !voiceEl.paused ? (REDUCED ? 0.3 : 1.6) : 0) * c.lid : 0;
+    c.spin += (spinT - c.spin) * (1 - Math.exp(-dt*1.5)); c.disc.rotation.z -= c.spin * dt;
+  });
+
+  // уровень звука → свечение и частицы
+  if (analyser){ analyser.getByteFrequencyData(freq); let sum=0; for (let q=0;q<freq.length;q++) sum+=freq[q]; level += (sum/freq.length/255*2.2 - level)*0.25; } 
+  const det = selected>=0 ? 1 : 0;
+  pMat.color.lerp(targetCol, k*0.6); pMat.opacity += ((0.22 + det*0.18 + level*0.25) - pMat.opacity)*k; pMat.size = 0.035 + det*0.008 + level*0.02;
+  const pa = pGeo.attributes.position.array, speed = 0.1 + det*0.12 + level*0.6;
+  for (let q=0;q<PN;q++){ pa[q*3+1] += dt*speed*(0.3+pSeed[q]); pa[q*3] += Math.sin(t*0.3+pSeed[q]*20)*dt*0.05; if (pa[q*3+1] > 4.5) pa[q*3+1] = -4.5; }
+  pGeo.attributes.position.needsUpdate = true; particles.visible = !REDUCED;
+  glowLight.color.copy(pMat.color); glowLight.intensity += ((det*(1.1 + level*2.5)) - glowLight.intensity)*k;
+  if (selected>=0) glowLight.position.set(cases[selected].pos.x, cases[selected].pos.y, cases[selected].pos.z+1.2);
+
+  // лёгкий параллакс камеры
+  const mx = !REDUCED && selected<0 && mouse.x>-2 ? mouse.x : 0, my = !REDUCED && selected<0 && mouse.y>-2 ? mouse.y : 0;
+  camera.position.x += (mx*0.15 - camera.position.x)*k; camera.position.y += (my*0.1 - camera.position.y)*k;
+  camera.lookAt(0,0,0);
+
+  renderer.render(scene, camera);
+  requestAnimationFrame(tick);
+}
+scrollT = scroll = START[layout];
+tick();
+// загрузка готова: прячем экран загрузки, когда обложки догрузятся (не дольше 8 с)
+LOAD.ready = true; requestAnimationFrame(()=>{ if (LOAD.d>=LOAD.n) hideLoader(); }); setTimeout(hideLoader, 8000);
+// ссылки на игры: сайт/#skyrim сразу открывает диск
+function openFromHash(){
+  const id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
+  const i = ALBUMS.findIndex(a=>a.id===id); if (i<0 || i===selected) return;
+  if (selected>=0) deselect();
+  scrollT = scroll = i; setTimeout(()=>select(i), 400);
+}
+openFromHash(); addEventListener('hashchange', openFromHash);
+</script>
+</body>
+</html>
